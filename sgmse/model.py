@@ -137,7 +137,8 @@ class ScoreModel(pl.LightningModule):
         """
         super().__init__()
 
-        self.beta0 = kwargs.get('regularization_beta0', 0)  # regularization parameter
+        # older checkpoints (e.g. the released AV-CA-DiffUSE ones) store it as 'regularization_alpha0'
+        self.beta0 = kwargs.get('regularization_beta0', kwargs.get('regularization_alpha0', 0))  # regularization parameter
         print("beta0", self.beta0)
         self.beta = torch.tensor(0)
         self.beta_warmup = kwargs.get('regularization_warmup_epochs') # nb of warmup epochs before starting to apply contrastive loss 
@@ -215,10 +216,31 @@ class ScoreModel(pl.LightningModule):
     def on_load_checkpoint(self, checkpoint):
         if "ema" in checkpoint:
             try:
-                self.ema.load_state_dict(checkpoint["ema"])
+                self.ema.load_state_dict(self._align_ema_to_param_order(checkpoint))
                 print("EMA loaded successfully.")
             except Exception:
                 print("⚠️ EMA incompatible with current architecture. Reinitializing EMA.")
+
+    def _align_ema_to_param_order(self, checkpoint):
+        """EMA shadow params are a positional list. If submodules are now registered in a
+        different order than at training time, reorder them by name, using the parameter
+        order of the checkpoint's state_dict (which follows the training-time order)."""
+        ema_state = checkpoint["ema"]
+        names = [n for n, _ in self.named_parameters()]
+        name_set = set(names)
+        ckpt_names = [k for k in checkpoint.get("state_dict", {}) if k in name_set]
+        if (
+            ckpt_names == names
+            or len(ckpt_names) != len(names)
+            or len(ema_state.get("shadow_params", [])) != len(names)
+        ):
+            return ema_state
+        index = {n: i for i, n in enumerate(ckpt_names)}
+        ema_state = dict(ema_state)
+        for key in ("shadow_params", "collected_params"):
+            if ema_state.get(key) is not None and len(ema_state[key]) == len(names):
+                ema_state[key] = [ema_state[key][index[n]] for n in names]
+        return ema_state
 
 
     def on_save_checkpoint(self, checkpoint):

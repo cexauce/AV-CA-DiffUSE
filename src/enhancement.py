@@ -891,7 +891,6 @@ class fUDiffSE_v2:
 		return self.model_cpu._istft(specto, self.T_orig).cpu().reshape(1, -1)
 	
 	def predictor_corrector(self, St, t, v, laststep, dt, visual_ablation="no"):
-		print(visual_ablation)
 
 		
 		with torch.no_grad():

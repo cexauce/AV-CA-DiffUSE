@@ -118,7 +118,8 @@ class NCSNpp_continueconcat_attn_masking_noising(nn.Module):
         self.audio_only = unused_kwargs["audio_only"]
         self.mlp_before_fusion = unused_kwargs.get("mlp_before_fusion", False)
         self.perceptron_before_fusion = unused_kwargs.get("perceptron_before_fusion", False)
-        self.beta0 =  unused_kwargs.get('regularization_beta0', 0.0)
+        # older checkpoints store it as 'regularization_alpha0'
+        self.beta0 = unused_kwargs.get('regularization_beta0', unused_kwargs.get('regularization_alpha0', 0.0))
         print(self.beta0)
         self.contrastive_loss = unused_kwargs.get('contrastive_loss', "info_nce")
 

@@ -138,7 +138,7 @@ wandb/*
 
 *.csv
 deljob.sh
-
+checkpoints/
 checkpoints/*
 # duplicate evaluation scripts
 eval/cloned_scripts/*

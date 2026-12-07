@@ -16,8 +16,8 @@ DATASET="TCD-DEMAND"
 
 #VISUAL_ABLATION="yes"
 
-SEGMENT=$1
-TOTAL_SEGMENTS=$2
+SEGMENT=0 #$1
+TOTAL_SEGMENTS=10 #$2
 
 # CKPT_PATH="path_to_audio_only_model"
 # CKPT_PATH="./checkpoints/av_tcd_speech_modeling_concat_attn_masking_light_avhubert_p0_28M_enc_dec.ckpt"
@@ -26,7 +26,7 @@ TOTAL_SEGMENTS=$2
 # CKPT_PATH="./logs/av_tcd_speech_modeling_cogenav_6M_early_late_2heads/last.ckpt"
 #CKPT_PATH="/srv/storage/talc3@storage4.nancy.grid5000.fr/multispeech/calcul/users/jayilo/mydiffuse/logs/GTA_aonly_tcd_speech_modeling_default_6M/last.ckpt"
 
-CKPT_PATH="./logs/av_diffse_late_fusion_avhubert_icp52_6M_warmup_100_beta0_1_alpha_t_step_unweighted_siglip_pretrained_2_ep389/last.ckpt"
+CKPT_PATH="./logs/av_diffse_vcafe_no_encoder_fusion_avhubert_percep_6M_h512/last.ckpt"
 # CKPT_PATH="/srv/storage/talc3@storage4.nancy.grid5000.fr/multispeech/calcul/users/jayilo/mydiffuse/logs/av_tcd_speech_modeling_concat_attn_masking_light_avhubert_p0_6M_enc_dec/epoch=199-last.ckpt"
 #CKPT_PATH="/group_storage/corpus/audio_visual/temp_repo/epoch=epoch=199.ckpt"
 

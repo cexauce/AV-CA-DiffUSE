@@ -9,6 +9,12 @@ speech enhancement framework. The proposed approach improves
 interference suppression and reconstruction quality under both matched
 and mismatched conditions without modifying the inference architecture.
 
+<p align="center">
+  <img src="avdiffse_demo.gif" alt="AV-CA-DiffUSE demo: the lips video and the noisy speech spectrogram condition the reverse diffusion, which turns noise into the clean speech estimate over 30 steps" width="100%">
+</p>
+
+*Enhancement of a noisy TCD-TIMIT utterance: the silent lips video and the noisy speech condition the reverse diffusion process, which progressively turns noise into the clean speech estimate. See [demo.ipynb](demo.ipynb) to run it.*
+
 ## Installation
 
 After cloning this repository, create a virtual environment and install the package dependencies:
